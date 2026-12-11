@@ -1232,3 +1232,169 @@ body::before {
         font-size: 1.5rem;
     }
 }
+
+/* =========================================================
+   REGLAMENTO DISCIPLINARIO
+   ========================================================= */
+
+.reglamento-section {
+    position: relative;
+    padding: 100px 24px;
+    background: #F8FAFC;
+    overflow: hidden;
+}
+
+.reglamento-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.reglamento-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.reglamento-header h2 {
+    color: #1E40AF;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.reglamento-header p {
+    color: #64748B;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.reglamento-header strong {
+    display: block;
+    color: #D97706;
+    font-size: 1.15rem;
+    margin-top: 4px;
+}
+
+/* LÍNEA DECORATIVA */
+
+.reglamento-header::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #F59E0B;
+    border-radius: 10px;
+    margin: 28px auto 0;
+}
+
+/* LISTA */
+
+.reglamento-list {
+    list-style: none;
+    counter-reset: reglamento-counter;
+
+    padding: 0;
+    margin: 0;
+}
+
+/* CADA PUNTO */
+
+.reglamento-list li {
+    counter-increment: reglamento-counter;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 18px;
+    align-items: start;
+
+    padding: 22px 0;
+
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.85;
+
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* NUMERACIÓN */
+
+.reglamento-list li::before {
+    content: counter(reglamento-counter, decimal-leading-zero);
+
+    color: #1D4ED8;
+    font-size: 1.05rem;
+    font-weight: 500;
+
+    padding-top: 2px;
+}
+
+/* PRIMER ELEMENTO */
+
+.reglamento-list li:first-child {
+    border-top: 1px solid #E2E8F0;
+}
+
+/* HOVER SUTIL */
+
+.reglamento-list li:hover::before {
+    color: #D97706;
+    transition: color 0.2s ease;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .reglamento-section {
+        padding: 75px 22px;
+    }
+
+    .reglamento-header {
+        margin-bottom: 38px;
+    }
+
+    .reglamento-list li {
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        padding: 19px 0;
+        font-size: 0.94rem;
+        line-height: 1.75;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .reglamento-section {
+        padding: 60px 18px;
+    }
+
+    .reglamento-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .reglamento-header p {
+        font-size: 0.92rem;
+    }
+
+    .reglamento-header strong {
+        font-size: 1.05rem;
+    }
+
+    .reglamento-list li {
+        grid-template-columns: 32px 1fr;
+        gap: 10px;
+        padding: 17px 0;
+        font-size: 0.89rem;
+        line-height: 1.7;
+    }
+
+    .reglamento-list li::before {
+        font-size: 0.9rem;
+    }
+}
