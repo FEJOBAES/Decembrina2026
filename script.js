@@ -283,7 +283,7 @@ form.addEventListener("submit", async (e) => {
             edad: formData.get("edad"),
             telefono: formData.get("telefono"),
             correo: formData.get("correo"),
-            talla: formData.get("talla"),
+            talla: "-",
             federacion: formData.get("federacion"),
             zona: formData.get("zona"),
             iglesia: formData.get("iglesia"),
